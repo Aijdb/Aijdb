@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Performance optimized web application" />
+    
+    <!-- PERFORMANCE: Preconnect to external domains -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
+    <!-- PERFORMANCE: DNS prefetch for external resources -->
+    <link rel="dns-prefetch" href="https://picsum.photos" />
+    
+    <!-- PERFORMANCE: Preload critical assets -->
+    <!-- Add font preloads here if using custom fonts -->
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    
+    <title>Performance Optimized App</title>
+    
+    <!-- PERFORMANCE: Critical CSS can be inlined here for above-the-fold content -->
+    <style>
+      /* Prevent FOUC (Flash of Unstyled Content) */
+      html {
+        visibility: visible;
+        opacity: 1;
+      }
+      
+      /* Minimal loading state */
+      #root:empty::before {
+        content: 'Loading...';
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        font-family: system-ui, sans-serif;
+        color: #666;
+      }
+    </style>
+    <script type="module" crossorigin src="/assets/js/index-NJERxB-Y.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/js/vendor-react-DtX1tuCI.js">
+    <link rel="stylesheet" crossorigin href="/assets/css/index-D83Qnk20.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    
+    <!-- PERFORMANCE: Module script with defer behavior by default -->
+    
+    <!-- PERFORMANCE: Service Worker registration for caching (production) -->
+    <script>
+      if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => {
+            // Service worker registration failed - app will still work
+          });
+        });
+      }
+    </script>
+  </body>
+</html>
